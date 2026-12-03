@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "sync:writing": "astro sync",
-    "sync:newsletter": "set -a; [ -f .env ] && . ./.env; [ -f .env.local ] && . ./.env.local; set +a; node scripts/update-newsletter-issues.mjs",
     "sync:seo": "npm run build",
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build && npm run check:astro",

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import { readWritingPosts } from '../src/lib/writing-source.mjs';
 const posts = readWritingPosts();
 const assets = JSON.parse(await readFile('src/generated/delivery-assets.json', 'utf8'));
@@ -20,3 +20,11 @@ for (const post of posts) {
   assert.ok(scripts.some(([,json]) => JSON.parse(json)['@type'] === 'BlogPosting'));
 }
 console.log(`Astro homepage and ${posts.length} article HTML checks passed.`);
+
+// Retired editions must not re-enter generated pages or discovery feeds.
+await assert.rejects(access('dist/newsletter'), { code: 'ENOENT' });
+await assert.rejects(access('dist/newsletter-issues.json'), { code: 'ENOENT' });
+for (const path of ['sitemap.xml', 'llms.txt', 'llms-full.txt']) {
+  assert.ok(!(await readFile(`dist/${path}`, 'utf8')).includes('otherstuff.ai/newsletter'), `${path}: retired newsletter URLs excluded`);
+}
+console.log('Retired newsletter pages, data and discovery URLs are absent.');

@@ -23,9 +23,9 @@ npm run check:publishing
 
 - `src/pages/`: native route templates and collection-backed article routes.
 - `src/layouts/SiteLayout.astro`: document, social metadata, fonts and deferred analytics.
-- `src/content.config.ts`: validated, watched writing and newsletter collections.
+- `src/content.config.ts`: validated, watched writing collection.
 - `content/writing/*.md`: original line-based frontmatter and Markdown conventions; filenames may differ from `slug`. `README.md` is documentation, not an article. Required fields: title, description, intro, date, readTime. Slugs must be unique lowercase words separated by hyphens. The existing Markdown/custom chart renderer is retained.
-- `public/newsletter-issues.json`: the single newsletter archive source, refreshed explicitly with `npm run sync:newsletter` using existing Beehiiv environment configuration. Missing credentials preserve the last available archive. Updating content never requires a generated copy under `src/`.
+- Retired newsletter URLs (`/newsletter` and `/newsletter/*`) redirect to https://intelligencesnacks.com/ in nginx. Newsletter editions are no longer loaded or generated locally.
 - `public/podcast-episodes.json`: podcast index source, refreshed with `npm run update:podcast`.
 - `src/components/astro/`: native hero, CTA, legal and workshop composition.
 - `src/components/` and workshop folders: selectively hydrated React components and colocated CSS.
