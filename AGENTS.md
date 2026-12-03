@@ -5,9 +5,9 @@ This is the Other Stuff marketing website. Production uses Astro static output w
 ## Structure
 
 - `src/pages/` and `src/layouts/`: native Astro routes and document layouts.
-- `src/content.config.ts`: writing/newsletter collections, validation and file watching.
+- `src/content.config.ts`: writing collection, validation and file watching.
 - `content/writing/`: editable Markdown with established line-based frontmatter; preserve its publishing format.
-- `public/newsletter-issues.json` and `public/podcast-episodes.json`: archive sources; do not introduce generated copies under `src/`.
+- `public/podcast-episodes.json`: podcast archive source; do not introduce generated copies under `src/`. The retired newsletter archive must not be loaded or generated; nginx redirects `/newsletter` and `/newsletter/*` to Intelligence Snacks.
 - `src/components/`: shared React interactions and native templates under `astro/`, plus colocated CSS.
 - `server/index.js`: existing CommonJS Express subscription endpoint, proxied by nginx.
 - `public/nstack/`: separate static page; preserve its assets and nginx prefix handling.

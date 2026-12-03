@@ -9,7 +9,7 @@ try {
     let requests = [];
     page.on('request', request => requests.push(request.url()));
     await page.route('https://www.youtube.com/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Mock video player</title>' }));
-    for (const path of ['/ai-automation/', '/writing/', '/newsletter/', '/speedrun/']) {
+    for (const path of ['/ai-automation/', '/writing/', '/speedrun/']) {
       requests = [];
       await page.goto(`${base}${path}`);
       for (let y = 0; y < await page.evaluate(() => document.body.scrollHeight); y += 750) {

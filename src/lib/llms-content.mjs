@@ -1,16 +1,12 @@
 function markdownLinks(text) {
   return text.replace(/^- ([^\n]+)\n- URL: (https?:\/\/\S+)/gm, '- [$1]($2)')
     .replace(/^- ([^:\n]+): (https?:\/\/\S+)$/gm, '- [$1]($2)')
-    .replace(/^- (https?:\/\/\S+)$/gm, (_, url) => `- [${url.includes('/writing/') ? 'Writing article' : url.includes('/newsletter/') ? 'Newsletter issue' : 'Reference'}](${url})`);
+    .replace(/^- (https?:\/\/\S+)$/gm, (_, url) => `- [${url.includes('/writing/') ? 'Writing article' : 'Reference'}](${url})`);
 }
 const absoluteUrl = path => new URL(path.endsWith('/') ? path : path+'/', 'https://otherstuff.ai').href;
-export function buildLlmsText(writingPosts, newsletterIssues) {
+export function buildLlmsText(writingPosts) {
   const postList = writingPosts
     .map((post) => `- [${post.title.replace(/[\[\]]/g, '')}](${absoluteUrl(`/writing/${post.slug}`)})`)
-    .join('\n');
-  const newsletterList = newsletterIssues
-    .filter((issue) => !issue.noindex)
-    .map((issue) => `- [${issue.title.replace(/[\[\]]/g, '')}](${absoluteUrl(issue.path)})`)
     .join('\n');
 
   return markdownLinks(`# Other Stuff
@@ -57,7 +53,6 @@ Platform / infrastructure:
 
 Other important pages:
 - About: https://otherstuff.ai/about
-- Newsletter: https://otherstuff.ai/newsletter
 - Writing: https://otherstuff.ai/writing
 - Intelligence Snacks: https://intelligencesnacks.com
 - Games: https://otherstuff.ai/games
@@ -66,9 +61,6 @@ Other important pages:
 
 Writing currently featured on the site:
 ${postList || '- No writing posts published yet'}
-
-Newsletter issues currently archived on the site:
-${newsletterList || '- No newsletter issues published yet'}
 
 People:
 - Pete Winn — Co-Founder
@@ -89,13 +81,10 @@ For a fuller machine-readable summary, see:
 `);
 }
 
-export function buildLlmsFullText(writingPosts, newsletterIssues) {
+export function buildLlmsFullText(writingPosts) {
   const postList = writingPosts.length > 0
     ? writingPosts.map((post) => `- [${post.title.replace(/[\[\]]/g, '')}](${absoluteUrl(`/writing/${post.slug}`)})`).join('\n')
     : '- No writing posts published yet';
-  const newsletterList = newsletterIssues.length > 0
-    ? newsletterIssues.map((issue) => `- [${issue.title.replace(/[\[\]]/g, '')}](${absoluteUrl(issue.path)})`).join('\n')
-    : '- No newsletter issues published yet';
 
   return markdownLinks(`# Other Stuff - Full LLM Reference
 
@@ -212,16 +201,6 @@ Ambulando should usually be described as the shared workspace for people and AI 
 
 ## Media and Content
 
-### Newsletter
-
-- URL: https://otherstuff.ai/newsletter
-- Role: helps people building and running modern businesses quickly digest the big ideas emerging from the world of AI
-- Editorial spine: Margin Up, Capital Up, Risk Down
-
-Current archived issues:
-
-${newsletterList}
-
 ### Writing
 
 - Index: https://otherstuff.ai/writing
@@ -257,7 +236,6 @@ This page should be understood as supporting proof-of-capability and experimenta
 - Speedrun: https://otherstuff.ai/speedrun
 - Level Up: https://otherstuff.ai/levelup
 - About: https://otherstuff.ai/about
-- Newsletter: https://otherstuff.ai/newsletter
 - Writing: https://otherstuff.ai/writing
 - Intelligence Snacks: https://intelligencesnacks.com
 - Games: https://otherstuff.ai/games
