@@ -43,4 +43,31 @@ try {
     assert.deepEqual(errors, []); console.log(`${width}px native menus, keyboard/focus, lazy newsletter, mocked signup and Escape pass.`);
     await context.close();
   }
+  // Exercise the fallback itself: visible content alone cannot prove navigation works.
+  for (const width of [390, 1440]) {
+    for (const blockStyles of [false, true]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+      if (blockStyles) await context.route('**/*.css', route => route.abort());
+      const page = await context.newPage();
+      await page.goto(base);
+      await expect(page.getByRole('button', { name: 'Toggle menu' })).toBeHidden();
+      const fallback = page.locator('.navigation-fallback');
+      const menu = fallback.locator('summary');
+      await menu.focus();
+      await page.keyboard.press('Enter');
+      await expect(fallback).toHaveAttribute('open', '');
+      for (const title of ['AI Automation', 'Business workshops', 'School workshops', 'Intelligence Snacks', 'Writing', 'Games', 'Company', 'Sign In', 'Book a Call']) {
+        await expect(fallback.getByRole('link', { name: title, exact: true })).toBeVisible();
+      }
+      await menu.click();
+      await expect(fallback).not.toHaveAttribute('open', '');
+      await menu.click();
+      await fallback.getByRole('link', { name: 'Writing', exact: true }).click();
+      await expect(page).toHaveURL(/\/writing\/$/);
+      assert.ok(await page.locator('h1').innerText());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      console.log(`${width}px noJS native menu opens/closes, exposes destinations and navigates; styles blocked=${blockStyles}.`);
+      await context.close();
+    }
+  }
 } finally { await browser.close(); }
