@@ -26,7 +26,7 @@ try {
     for (const path of routes) {
       console.log(javaScriptEnabled ? 'JS' : 'no-JS', path);
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
-      await page.locator('h1, h2').first().waitFor({ state: 'visible' });
+      await page.locator('h1:visible, h2:visible').first().waitFor({ state: 'visible' });
       assert.ok((await page.title()).length > 0, path);
       if (path !== '/nstack/') assert.equal(await page.locator('link[rel=canonical]').count(), 1, path);
       if (javaScriptEnabled) await page.waitForTimeout(200);

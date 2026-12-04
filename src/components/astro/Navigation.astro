@@ -63,6 +63,34 @@ const groups=[{key:'solutions',label:'Solutions',items:solutions,strip:{label:'A
         {titleSwapOnScroll ? <span class="nav-logo-swap" aria-label={titleSwapOnScroll.before}><span class="nav-logo-measure" aria-hidden="true">{titleSwapOnScroll.before.length>=titleSwapOnScroll.after.length?titleSwapOnScroll.before:titleSwapOnScroll.after}</span><span class="nav-logo-text is-active" data-title-before aria-hidden="true">{titleSwapOnScroll.before}</span><span class="nav-logo-text" data-title-after aria-hidden="true">{titleSwapOnScroll.after}</span></span> : titleOverride}
       </a></div>
       <div class="nav-right"><a href="https://welcome.otherstuff.ai/" class="nav-link nav-contact-link">Sign In</a><a href={CAL_DISCOVERY_URL} class="nav-join-btn book-call-button" target="_blank" rel="noopener noreferrer"><BookCallContent /></a></div>
+      <noscript>
+        <style is:inline>
+          os-navigation .nav-toggle, os-navigation .nav-menu, os-navigation .nav-right { display: none !important; }
+          os-navigation .nav-row { grid-template-columns: auto 1fr auto; }
+          os-navigation .nav-row > noscript { display: contents; }
+          .navigation-fallback { grid-column: 3; grid-row: 1; font-family: var(--font-ui, sans-serif); }
+          .navigation-fallback > summary { cursor: pointer; padding: 12px; color: var(--color-text, #f0f0f0); }
+          .navigation-fallback-links { position: absolute; top: 100%; left: 0; right: 0; max-height: 70dvh; overflow-y: auto; padding: 20px; background: #0d0d0d; border: 1px solid rgba(240,240,240,.2); border-radius: 4px; }
+          .navigation-fallback-links section { margin-bottom: 16px; }
+          .navigation-fallback-links h2 { font-size: 16px; margin: 0 0 8px; color: #f0f0f0; }
+          .navigation-fallback-links a { display: block; padding: 8px 0; color: #f0f0f0; font-size: 16px; text-decoration: underline; }
+        </style>
+        <details class="navigation-fallback">
+          <summary>Menu</summary>
+          <div class="navigation-fallback-links">
+            {groups.map(group => <section aria-label={group.label}>
+              <h2>{group.label}</h2>
+              {group.items.map(item => <Fragment>
+                <a href={item.href}>{item.title}</a>
+                {'children' in item && item.children && item.children.map(child => <a href={child.href}>{child.title}</a>)}
+              </Fragment>)}
+            </section>)}
+            <a href="/about/">Company</a>
+            <a href="https://welcome.otherstuff.ai/">Sign In</a>
+            <a href={CAL_DISCOVERY_URL}>Book a Call</a>
+          </div>
+        </details>
+      </noscript>
       <button class="nav-toggle" data-mobile-toggle aria-label="Toggle menu" aria-controls="mobile-navigation" aria-expanded="false" type="button"><span></span><span></span><span></span></button>
     </div>
     <div id="navigation-mega-menu" class="mega-menu" inert></div>
